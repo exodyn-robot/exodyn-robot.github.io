@@ -157,6 +157,17 @@
     /* figures and tables */
     .fig { margin: 1.25rem auto 0; text-align: center; }
     .fig img { max-width: 100%; border-radius: 6px; display: block; margin: 0 auto; }
+    /* method figure built up step by step (static/js/method_anim.js) */
+    .mfig { position: relative; background: #fff; border-radius: 6px; overflow: hidden; }
+    .mfig > img { width: 100%; }
+    .mfig.playing > img { opacity: 0; }
+    .mfig-piece, .mfig-wipe { position: absolute; inset: 0; pointer-events: none; }
+    .mfig-wipe { background-size: 100% 100%; }
+    .mfig-replay { position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border: 0; border-radius: 50%;
+                   background: rgba(0, 0, 0, .45); color: #fff; font-size: 13px; cursor: pointer; opacity: 0;
+                   pointer-events: none; transition: opacity .3s; }
+    .mfig.done .mfig-replay { opacity: .7; pointer-events: auto; }
+    .mfig.done .mfig-replay:hover, .mfig-replay:focus-visible { opacity: 1; }
     .results-table .sep td { border-top: 2px solid #999; }
     .results-table td.num, .results-table th.num { font-variant-numeric: tabular-nums; }
     .results-table .ours-row td { font-weight: 700; }
@@ -371,7 +382,7 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3">ExoDyn Methodology</h2>
       <div class="fig method-figure">
-        <img src="static/images/method.png" alt="Overview of ExoDyn: scene dynamics learned in the real world from robot-free recordings with a motion diffusion model, actor dynamics learned with reinforcement learning in simulation, and the policy deployed frozen on the real robot.">
+        <div class="mfig" id="method-fig"><img src="static/images/method.png" alt="Overview of ExoDyn: scene dynamics learned in the real world from robot-free recordings with a motion diffusion model, actor dynamics learned with reinforcement learning in simulation, and the policy deployed frozen on the real robot."></div>
       </div>
       <div class="content has-text-justified after-video">
         <p>
@@ -1138,6 +1149,7 @@
   <script src="./static/js/three.min.js"></script>
   <script src="./static/js/catch_game_data.js"></script>
   <script src="./static/js/catch_game.js"></script>
+  <script src="./static/js/method_anim.js"></script>
 
 </body>
 
