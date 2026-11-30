@@ -157,11 +157,6 @@
     /* figures and tables */
     .fig { margin: 1.25rem auto 0; text-align: center; }
     .fig img { max-width: 100%; border-radius: 6px; display: block; margin: 0 auto; }
-    .fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 760px; margin: 1.25rem auto 0; }
-    .fig-pair figure { margin: 0; }
-    .fig-pair img { width: 100%; border-radius: 6px; display: block; }
-    .fig-pair figcaption { font-family: 'Google Sans', sans-serif; font-weight: 700; text-align: center; margin-top: 4px; color: #333; }
-    .fig-pair figcaption.ours { color: #1f7a3d; }
     .results-table .sep td { border-top: 2px solid #999; }
     .results-table td.num, .results-table th.num { font-variant-numeric: tabular-nums; }
     .results-table .ours-row td { font-weight: 700; }
@@ -198,7 +193,6 @@
         <a href="#analysis" data-target="analysis">Analysis</a>
         <ul class="nav-sub">
           <li><a href="#reach-speed" data-target="reach-speed">Reach and Speed</a></li>
-          <li><a href="#behaviors" data-target="behaviors">Emergent Behaviors</a></li>
           <li><a href="#baselines" data-target="baselines">Why Baselines Fail</a></li>
         </ul>
       </li>
@@ -600,21 +594,6 @@
             position.
           </p>
         </div>
-        <div class="fig-pair">
-          <figure><img src="static/images/catch_teleop.jpg" alt="Where each of the human expert's throws arrived, colored by outcome"><figcaption>Human Expert</figcaption></figure>
-          <figure><img src="static/images/catch_exodyn.jpg" alt="Where each of ExoDyn's throws arrived, colored by outcome"><figcaption class="ours">ExoDyn</figcaption></figure>
-        </div>
-        <p class="compare-caption">
-          Where each real-world throw arrives, seen from the head camera: success (green), half success (yellow),
-          and miss (red). ExoDyn catches many of the throws that even the human expert misses.
-        </p>
-        <div class="fig" style="max-width: 760px;">
-          <img src="static/images/speed_reach.png" alt="Release speed and reach of the throws caught by the human expert and by ExoDyn">
-        </div>
-        <p class="compare-caption">
-          Release speed (left) and reach (right) of the throws each method caught. The throws the human expert
-          catches are slower and closer to the robot.
-        </p>
       </div>
     </div>
   </section>
@@ -640,54 +619,12 @@
         </div>
       </div>
 
-      <div class="subsec" id="behaviors">
-        <h3 class="title is-4">Emergent Behaviors</h3>
-        <div class="fig">
-          <img src="static/images/ball_reach.jpg" alt="Keyframes of three real-world catches">
-        </div>
-        <p class="compare-caption">
-          ExoDyn tilts the plate toward each throw and corrects its position as the ball comes in. Times are
-          counted from the release.
-        </p>
-        <div class="fig">
-          <img src="static/images/saber_swing.jpg" alt="Keyframes of three real-world lightsaber blocks">
-        </div>
-        <p class="compare-caption">
-          ExoDyn holds a horizontal guard and defends each strike with minimal movement. Times are counted from
-          the start of the swing.
-        </p>
-        <div class="content has-text-justified after-video">
-          <p>
-            Nobody taught the policy these behaviors; they emerge from practice in simulation. In Ball Catch, the
-            robot turns the plate to face fast throws and corrects its reach mid-flight as new detections arrive.
-            In Lightsaber Defense, it holds a horizontal guard before the opponent attacks, so an overhead strike
-            needs little extra movement. It deflects the opponent's blade with a small push instead of a large
-            swing: its blade turns 55.9&deg;/s on average against the opponent's 91.8&deg;/s, yet it blocks 80.1%
-            of attacks.
-          </p>
-        </div>
-      </div>
-
       <div class="subsec" id="baselines">
         <h3 class="title is-4">Why the Baselines Fall Short</h3>
         <div class="content has-text-justified">
           <p>
-            <b>Imitation is limited by its teacher and by its learner.</b> The human expert's demonstrations miss
-            many of the hardest throws, and the policies trained on them catch less than half as many balls as the
-            expert. Better demonstrations alone do not close the gap: &pi;<sub>0.5</sub> trained on 45 of ExoDyn's
-            own successful catches, which include throws the expert misses, still catches only 12.0% of throws,
-            about the same as with the teleoperated demonstrations (11.0%).
-          </p>
-          <p>
-            <b>Sim-to-real is limited by hand-designed motion.</b> A simulator can be wrong in two places: in how
-            the object moves (the scene gap), and in the robot, its sensing, and the contact (the actor gap). The
-            sim-to-real baselines lose most of their simulated success in the real world, and identifying a
-            physical parameter does not help: on Ball Catch, Phys2Real loses even more than Dynamics
-            Randomization. They fail most
-            where a person moves the object for the whole episode, since no physical law predicts that motion.
-            ExoDyn learns the object's motion from recordings and keeps its success. On Lightsaber Defense and
-            Bottle Handover it even does better in the real world, because the generated motion is more varied
-            than what the person performs in our evaluation.
+            Trained on 45 of ExoDyn's own successful catches instead of the human expert's demonstrations,
+            &pi;<sub>0.5</sub> still catches only 12.0% of throws (11.0% before).
           </p>
         </div>
         <table class="results-table" style="max-width: 720px; margin: 0 auto;">
@@ -701,7 +638,8 @@
           </tbody>
         </table>
         <p class="compare-caption">
-          Success rate (%) of each policy in its own simulator &rarr; in the real world.
+          Success rate (%) of each policy in its own simulator &rarr; in the real world. Trained on hand-designed
+          object motion, the sim-to-real baselines lose most of their simulated success.
         </p>
       </div>
     </div>
