@@ -444,7 +444,7 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            A motion diffusion model learns the scene dynamics from the recordings and generates new motion for
+            A motion diffusion model learns the scene dynamics from these recordings and generates new motion for
             training. The Saber Defense policy we deploy never trains on a recorded swing, yet blocks 80.1% of real
             attacks.
           </p>
@@ -466,8 +466,11 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            Soft replay moves the object along the generated motion while it is free, and lets it respond physically
-            on contact, so a blocked swing stops at the robot's blade.
+            The robot then learns its actor dynamics with reinforcement learning, practicing in simulation against the
+            generated motion. To faithfully simulate the interaction between scene and actor dynamics, soft replay
+            moves the object along the generated motion while it is free, and lets it respond physically on contact.
+            Simply replaying the motion would let a blocked swing pass through the robot's blade; with soft replay,
+            the swing stops there.
           </p>
         </div>
       </div>
