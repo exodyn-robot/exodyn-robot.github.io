@@ -179,8 +179,6 @@
     .ss-plot text { fill: #363636; }
     .ss-tick { font-size: 12px; }
     .ss-axis { font-size: 13px; }
-    .ss-take { text-align: center; font-size: .9rem; color: #363636; }
-    .ss-ours { color: #eb6834; }
     .ss .mfig-replay { top: 0; right: 0; bottom: auto; }
     .ss.done .mfig-replay { opacity: .7; pointer-events: auto; }
     .ss.done .mfig-replay:hover { opacity: 1; }
@@ -220,7 +218,8 @@
         <a href="#analysis" data-target="analysis">Analysis</a>
         <ul class="nav-sub">
           <li><a href="#reach-speed" data-target="reach-speed">Reach and Speed</a></li>
-          <li><a href="#baselines" data-target="baselines">Why Baselines Fail</a></li>
+          <li><a href="#imitation" data-target="imitation">Limits of Imitation</a></li>
+          <li><a href="#sim2real" data-target="sim2real">Sim-to-Real Transfer</a></li>
         </ul>
       </li>
       <li><a href="#BibTeX" data-target="BibTeX">BibTeX</a></li>
@@ -375,8 +374,8 @@
       </div>
       <div class="content has-text-justified after-video">
         <p>
-          Teleoperating the real robot is harder still. Our human expert catches 37.5% of throws, and
-          vision-language-action models trained on their demonstrations catch at most 16%.
+          In the real world, our human expert catches 37.5% of throws, and vision-language-action models trained on
+          their demonstrations catch at most 16%.
         </p>
       </div>
     </div>
@@ -499,13 +498,13 @@
       <h2 class="title is-3">Real-World Results</h2>
       <div class="content has-text-justified">
         <p>
-          Pick a task and a baseline to watch its rollouts next to ExoDyn's.
+          Pick a task and a method to watch its rollouts next to ExoDyn's.
           <span class="on-hover">Hover</span><span class="on-touch">Tap</span> a bar segment for details.
         </p>
       </div>
       <div class="picker">
         <span class="picker-label">Tasks:</span><div class="pills" id="task-pills"></div>
-        <span class="picker-label">Baselines:</span><div class="pills" id="method-pills"></div>
+        <span class="picker-label">Compare:</span><div class="pills" id="method-pills"></div>
       </div>
 
       <div class="video-compare has-fmbar columns is-centered">
@@ -538,7 +537,7 @@
           <tbody>
             <tr><td>Human Expert (teleoperation)</td><td class="num">37.5</td><td class="num">50.0</td><td class="num">100.0</td></tr>
             <tr class="sep"><td>&pi;<sub>0.5</sub></td><td class="num">11.0</td><td class="num">24.3</td><td class="num">26.0</td></tr>
-            <tr><td>&pi;<sub>0.5</sub> + object state</td><td class="num">15.0</td><td class="num">17.5</td><td class="num">52.0</td></tr>
+            <tr><td>&pi;<sub>0.5</sub> + obj state</td><td class="num">15.0</td><td class="num">17.5</td><td class="num">52.0</td></tr>
             <tr><td>TEMPO</td><td class="num">16.0</td><td class="num">16.8</td><td class="num">74.0</td></tr>
             <tr><td>Dynamics Randomization</td><td class="num">29.0</td><td class="num">1.9</td><td class="num">4.0</td></tr>
             <tr><td>Phys2Real</td><td class="num">27.0</td><td class="num">7.6</td><td class="num">0.0</td></tr>
@@ -592,15 +591,25 @@
         <div class="ss" id="speed-success">
           <noscript><img src="static/images/speed_success.png" alt="Success rate against the ball's arrival distance and against the lightsaber's tip speed, for every method"></noscript>
         </div>
+        <p class="compare-caption">
+          On far throws and fast attacks, ExoDyn keeps a consistent success rate, while the other methods decline
+          or stay low.
+        </p>
       </div>
 
-      <div class="subsec" id="baselines">
-        <h3 class="title is-4">Why the Baselines Fall Short</h3>
+      <div class="subsec" id="imitation">
+        <h3 class="title is-4">Limits of Imitation</h3>
         <div class="content has-text-justified">
           <p>
-            Even trained on ExoDyn's own successful catches, &pi;<sub>0.5</sub> catches only 12.0% of throws.
+            Better demonstrations alone do not close the gap. Trained on 45 of ExoDyn's successful catches,
+            &pi;<sub>0.5</sub> catches 12.0% of throws: about the same as with the human expert's demonstrations
+            (11.0%), and far below ExoDyn's 64.5%.
           </p>
         </div>
+      </div>
+
+      <div class="subsec" id="sim2real">
+        <h3 class="title is-4">Sim-to-Real Transfer</h3>
         <table class="results-table" style="max-width: 720px; margin: 0 auto;">
           <thead>
             <tr><th>Method</th><th class="num">Ball Catch</th><th class="num">Saber Defense</th><th class="num">Bottle Handover</th></tr>

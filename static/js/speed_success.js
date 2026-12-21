@@ -1,6 +1,6 @@
 // Success against reach and speed (the paper's Fig. speed_success), drawn one panel at a time the first time it
-// scrolls into view: the axes, then the other methods, then ExoDyn, then the panel's takeaway. It stops with both
-// panels shown and a replay button.
+// scrolls into view: the axes, then the other methods, then ExoDyn. It stops with both panels shown and a replay
+// button. The takeaway is the caption under the plot, not part of the animation.
 // Numbers: figures/speed_success/plot.py (5 quantile bins pooled over all methods, one point per bin; on Ball Catch
 // a half success counts 0.5). Tick labels are the inner bin edges, as in the paper.
 (() => {
@@ -12,18 +12,16 @@
     pi05:    { name: '&pi;<sub>0.5</sub>', color: '#1baf7a' },
     objhist: { name: '&pi;<sub>0.5</sub> + obj state', color: '#eda100' },
     tempo:   { name: 'TEMPO', color: '#e87ba4' },
-    naive:   { name: 'Dynamics Rand.', color: '#6250d6' },
+    naive:   { name: 'Dynamics Randomization', color: '#6250d6' },
     p2r:     { name: 'Phys2Real', color: '#2a78d6' },
     dream:   { name: 'ExoDyn (Ours)', color: '#eb6834' },
   };
   const PANELS = [
     { title: 'Ball Catch', xlabel: 'arrival distance (cm)', ticks: ['18', '26', '32', '41'],
-      take: 'Farther throws: others fall off, <b class="ss-ours">ExoDyn holds.</b>',
       y: { teleop: [56.2, 63.6, 56.2, 33.3, 15.0], pi05: [4.5, 31.8, 0, 0, 0], objhist: [29.2, 45.0, 0, 0, 0],
            tempo: [12.5, 18.8, 7.1, 0, 0], naive: [58.3, 50.0, 29.2, 16.7, 0], p2r: [68.2, 20.0, 40.9, 10.0, 0],
            dream: [70.0, 70.0, 65.8, 67.2, 42.9] } },
     { title: 'Saber Defense', xlabel: 'lightsaber tip speed (m/s)', ticks: ['3.4', '4.9', '6.8', '9.2'],
-      take: 'Faster attacks: others stay low or fall off, <b class="ss-ours">ExoDyn holds.</b>',
       y: { pi05: [38.9, 31.0, 18.8, 15.8, 10.7], objhist: [23.1, 27.6, 31.0, 7.1, 0], tempo: [50.0, 11.9, 17.6, 4.3, 8.3],
            naive: [0, 6.7, 0, 5.3, 0], dream: [80.0, 80.0, 77.5, 83.1, 79.5] } },
   ];
@@ -90,16 +88,12 @@
         opacity: ours ? 1 : 0.85 }, g));
     });
 
-    const take = document.createElement('div');
-    take.className = 'ss-take';
-    take.innerHTML = P.take;
-    box.appendChild(take);
     grid.appendChild(box);
-    return { title: box.firstChild, frame, clips, take };
+    return { title: box.firstChild, frame, clips };
   });
 
-  // timeline (ms): per panel, axes fade in, other methods draw, ExoDyn draws, takeaway fades in
-  const STEP = { frame: [0, 400], others: [500, 1900], ours: [2200, 3300], take: [3500, 4000] }, PANEL = 4500;
+  // timeline (ms): per panel, axes fade in, other methods draw, ExoDyn draws
+  const STEP = { frame: [0, 400], others: [500, 1900], ours: [2200, 3300] }, PANEL = 3800;
   const TOTAL = PANEL * PANELS.length;
   const clamp01 = v => Math.max(0, Math.min(1, v));
   const ease = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
@@ -112,7 +106,6 @@
       p.title.style.opacity = p.frame.style.opacity = f;
       p.clips[0].setAttribute('width', FULL * ease(at(u, STEP.others)));
       p.clips[1].setAttribute('width', FULL * ease(at(u, STEP.ours)));
-      p.take.style.opacity = at(u, STEP.take);
     });
   }
 
