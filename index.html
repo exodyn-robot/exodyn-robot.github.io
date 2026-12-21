@@ -186,6 +186,7 @@
     .results-table .ours-row td { font-weight: 700; }
     .sig-scene { color: #6b8e23; font-weight: 700; }
     .sig-actor { color: #5b3fb3; font-weight: 700; }
+    .sidebar-nav .sig-scene, .sidebar-nav .sig-actor { font-weight: inherit; }
   </style>
 </head>
 
@@ -202,7 +203,7 @@
         <a href="#method" data-target="method">Method</a>
         <ul class="nav-sub">
           <li><a href="#recordings" data-target="recordings">Exogenous Motion</a></li>
-          <li><a href="#generation" data-target="generation">Scene Dynamics</a></li>
+          <li><a href="#generation" data-target="generation"><span class="sig-scene">Scene Dynamics</span></a></li>
           <li><a href="#contact" data-target="contact">Soft Replay</a></li>
         </ul>
       </li>
@@ -425,7 +426,7 @@
 
       <!-- ---------- Generating scene dynamics ---------- -->
       <div class="subsec" id="generation">
-        <h3 class="title is-4">2. Generating Scene Dynamics</h3>
+        <h3 class="title is-4">2. Generating <span class="sig-scene">Scene Dynamics</span></h3>
         <div class="rg-wrap">
           <div class="picker">
             <span class="picker-label">Tasks:</span>
@@ -445,7 +446,7 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            A motion diffusion model learns the scene dynamics from these recordings and generates new motion for
+            A motion diffusion model learns the <span class="sig-scene">scene dynamics</span> from these recordings and generates new motion for
             training. The Saber Defense policy we deploy never trains on a recorded swing, yet blocks 80.1% of real
             attacks.
           </p>
@@ -454,7 +455,7 @@
 
       <!-- ---------- Soft replay (one training-sim episode, several swings) ---------- -->
       <div class="subsec" id="contact">
-        <h3 class="title is-4">3. Coupling Scene and Actor Dynamics with Soft Replay</h3>
+        <h3 class="title is-4">3. Coupling <span class="sig-scene">Scene</span> and <span class="sig-actor">Actor</span> Dynamics with Soft Replay</h3>
         <div class="rg-wrap">
           <div class="contact-one">
             <div class="sbs-vid"><div class="video-wrap" id="contact-sim"></div>
@@ -467,8 +468,8 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            The robot then learns its actor dynamics with reinforcement learning, practicing in simulation against the
-            generated motion. To faithfully simulate the interaction between scene and actor dynamics, soft replay
+            The robot then learns its <span class="sig-actor">actor dynamics</span> with reinforcement learning, practicing in simulation against the
+            generated motion. To faithfully simulate the interaction between <span class="sig-scene">scene</span> and <span class="sig-actor">actor</span> dynamics, soft replay
             moves the object along the generated motion while it is free, and lets it respond physically on contact.
             Simply replaying the motion would let a blocked swing pass through the robot's blade; with soft replay,
             the swing stops there.
