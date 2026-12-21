@@ -400,17 +400,17 @@
           <div class="picker">
             <span class="picker-label">Tasks:</span>
             <div class="pills" id="rec-pills">
-              <button class="pill active" type="button" data-task="ball">Ball Catch</button>
-              <button class="pill" type="button" data-task="saber">Saber Defense</button>
+              <button class="pill" type="button" data-task="ball">Ball Catch</button>
+              <button class="pill active" type="button" data-task="saber">Saber Defense</button>
               <button class="pill" type="button" data-task="bottle">Bottle Handover</button>
             </div>
           </div>
-          <div class="cmp" id="rec-cmp" style="--pos: 70%">
+          <div class="cmp" id="rec-cmp" style="--pos: 50%">
             <div class="video-wrap cmp-sim" id="rec-sim"></div>
             <div class="video-wrap cmp-real" id="rec-real"></div>
             <div class="cmp-line"><span class="cmp-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
             <span class="cmp-tag cmp-tag-l">Real</span><span class="cmp-tag cmp-tag-r">Sim</span>
-            <input class="cmp-range" type="range" min="0" max="100" value="70" step="0.5"
+            <input class="cmp-range" type="range" min="0" max="100" value="50" step="0.5"
                    aria-label="Divider between the real recording and the simulation">
           </div>
         </div>
@@ -910,20 +910,20 @@
         pills.forEach(x => x.classList.toggle('active', x === btn));
         show(btn.dataset.task);
       }));
-      show('ball');
+      show(document.querySelector(`#${pillsId} .pill.active`).dataset.task);   // the default task is the active pill
     }
     const cmpEl = document.getElementById('rec-cmp');
     cmpEl.querySelector('.cmp-range').addEventListener('input', e => cmpEl.style.setProperty('--pos', e.target.value + '%'));
     slider('rec-real', 'rec-sim', 'rec-pills', t => [`static/videos/rec_${t}.mp4`, `static/videos/rec_${t}_sim.mp4`]);
     (function () {   // every time the slider comes into view, the clip restarts and the divider shows itself: right,
-      // then left while the first ball is in the air, then back to the task's rest position. A touch on the slider
+      // then left, then back to the task's rest position. A touch on the slider
       // ends the run; a task pick runs it again.
       const cmp = cmpEl, range = cmp.querySelector('.cmp-range');
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const REST = { ball: 70, saber: 50, bottle: 50 };
-      let task = 'ball', KEYS;
+      let task = document.querySelector('#rec-pills .pill.active').dataset.task, KEYS;
       const keys = r => [[0.2, r], [0.7, 90], [1.0, 90], [1.45, 12], [2.2, 12], [2.8, r]];
-      KEYS = keys(REST.ball);
+      KEYS = keys(REST[task]);
       const ease = x => x < 0.5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x);
       const at = t => {
         if (t <= KEYS[0][0]) return KEYS[0][1];
