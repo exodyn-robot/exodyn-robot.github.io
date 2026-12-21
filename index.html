@@ -295,18 +295,18 @@
               Humans learn reactive skills like catching a ball in two parts: they first learn how a thrown ball
               flies, then practice moving their own hands to meet it. Getting robots to succeed at these tasks
               requires a similar process. However, manipulation is usually trained as one visuo-motor skill, by
-              imitating teleoperated demonstrations. In <b>hyper-dynamic</b> tasks, the object moves at several
-              meters per second, and the robot has a fraction of a second to react. A teleoperator cannot keep up,
-              and the demonstrations miss much of the skill.
+              imitating demonstrations teleoperated by human experts. In <b>hyper-dynamic</b> tasks, the object
+              moves at several meters per second, and the robot has a fraction of a second to react. A human expert
+              teleoperating the robot cannot keep up, and the demonstrations miss much of the skill.
             </p>
             <p>
               We instead decouple visuo-motor learning, as people do. Until contact, the object's motion does not
               depend on the robot, so the robot learns these <span class="sig-scene">scene dynamics</span> by
               watching. The robot then learns its <span class="sig-actor">actor dynamics</span> by practice, with
-              reinforcement learning in a physics simulator. Without teleoperated demonstrations, our
-              <b>ExoDyn</b> policy catches 65% of balls thrown from 6 meters away, blocks 80% of lightsaber swings,
-              and completes 94% of handovers from a walking person, succeeding more often than a human
-              teleoperator on the first two. Vision-language-action models fall far behind on all three skills,
+              reinforcement learning in a physics simulator. Without demonstrations teleoperated by a human expert,
+              our <b>ExoDyn</b> policy catches 65% of balls thrown from 6 meters away, blocks 80% of lightsaber
+              swings, and completes 94% of handovers from a walking person, achieving better-than-teleoperation
+              quality success. Vision-language-action models fall far behind on all three skills,
               and baseline RL policies trained on hand-designed physical parameters catch less than half as many
               balls.
             </p>
@@ -321,27 +321,23 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3">Three Hyper-Dynamic Tasks</h2>
       <div class="content has-text-justified">
-        <p>
-          In these tasks, the object is already moving when the robot first sees it, and the robot has a fraction
-          of a second to meet it. We run them on six-joint YAM arms, and ExoDyn sees the scene only through the
-          robot's head camera. Every clip below is a real-world rollout of ExoDyn.
-        </p>
+        <p>Every clip is a real-world ExoDyn rollout.</p>
       </div>
       <div class="tasks3">
         <div>
           <div class="video-wrap"><video src="static/videos/ball_exodyn.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
           <div class="task-name">Ball Catch</div>
-          <div class="task-desc">A person throws a velcro ball from about 6&nbsp;m away. It reaches the robot about 0.6&nbsp;s after release.</div>
+          <div class="task-desc">A ball thrown from 6&nbsp;m away arrives in about 0.6&nbsp;s.</div>
         </div>
         <div>
           <div class="video-wrap"><video src="static/videos/saber_exodyn.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
           <div class="task-name">Lightsaber Defense</div>
-          <div class="task-desc">A masked person, who cannot see the robot, swings and jabs a lightsaber at it from different directions.</div>
+          <div class="task-desc">A masked person swings and jabs a lightsaber at the robot.</div>
         </div>
         <div>
           <div class="video-wrap"><video src="static/videos/bottle_exodyn.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
           <div class="task-name">Bottle Handover</div>
-          <div class="task-desc">A person walks past the robot carrying a bottle, and the robot takes it from their hand.</div>
+          <div class="task-desc">The robot takes a bottle from a person walking past.</div>
         </div>
       </div>
     </div>
@@ -354,11 +350,7 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3">Too Fast to Demonstrate: Try It Yourself</h2>
       <div class="content has-text-justified">
-        <p>
-          Manipulation policies are usually taught by imitating a person who teleoperates the robot. In
-          hyper-dynamic tasks, that teacher cannot keep up. Try it yourself: each throw below is a real recording
-          from the robot's head camera. Grab the catcher plate and drag it to catch the ball.
-        </p>
+        <p>Drag the plate to catch real throws, recorded from the robot's head camera.</p>
       </div>
       <div class="cg" id="catch-game">
         <div class="cg-stage"><video muted playsinline preload="auto"></video><canvas></canvas><div class="cg-msg"></div></div>
@@ -366,11 +358,8 @@
       </div>
       <div class="content has-text-justified after-video">
         <p>
-          This mock teleoperation is easier than the real one. The plate follows your pointer with no delay,
-          while our human expert steered the arm through a leader arm, and the teleoperation system added a delay
-          of its own. Even so, the ball arrives about 0.6&nbsp;s after it leaves the thrower's hand. In the real
-          world, the human expert catches 37.5% of throws and misses most of the high ones, and the
-          vision-language-action models trained on these demonstrations catch at most 16%.
+          Teleoperating the real robot is harder still. Our human expert catches 37.5% of throws, and
+          vision-language-action models trained on their demonstrations catch at most 16%.
         </p>
       </div>
     </div>
@@ -385,14 +374,9 @@
       </div>
       <div class="content has-text-justified after-video">
         <p>
-          ExoDyn learns a reactive skill in two parts that share one variable, the object's <i>intended
-          motion</i>: the path the object would take if the robot were not there.
-          <span class="sig-scene">Scene dynamics</span>, the distribution of intended motions, are learned in the
-          real world from recordings made with the robot powered off (top left).
-          <span class="sig-actor">Actor dynamics</span>, how the robot should move in response, are learned with
-          reinforcement learning in a physics simulator (top right). The trained policy is then copied to the
-          robot, frozen, and run on the detections of the real camera (bottom). The four parts below show each
-          step.
+          ExoDyn learns <span class="sig-scene">scene dynamics</span> from real recordings (top left) and
+          <span class="sig-actor">actor dynamics</span> with reinforcement learning in simulation (top right),
+          then runs the policy frozen on the real robot (bottom).
         </p>
       </div>
 
@@ -419,11 +403,8 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            Sim-to-real reinforcement learning usually designs the object's motion by hand. ExoDyn learns it from
-            the real world instead. Until contact, the object's motion is exogenous: it does not depend on the
-            robot. So it can be learned just by watching, with the robot powered off. The person swinging the
-            lightsaber is masked, so their motion does not depend on the robot either. Drag the divider
-            to compare a recording with the same motion in simulation.
+            Instead of designing the object's motion by hand, ExoDyn learns it from real recordings, with no robot
+            in the loop. Drag the divider to compare a recording with the same motion in simulation.
           </p>
         </div>
       </div>
@@ -450,12 +431,9 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            Reinforcement learning needs far more episodes than a few minutes of recordings hold. So ExoDyn trains
-            a motion diffusion model on the recordings to learn the scene dynamics, the distribution of how the
-            object moves, and draws a new motion from it for every training episode. It turns 200 recorded throws
-            into 100,000, and 5 minutes of lightsaber swings into 13 hours. Our deployed lightsaber policy never
-            trained on a recorded swing, yet it blocks 80% of real attacks. The clips show the model's denoising
-            steps.
+            A motion diffusion model learns the scene dynamics from the recordings and draws a new motion for every
+            training episode. The lightsaber policy never trains on a recorded swing, yet blocks 80% of real
+            attacks.
           </p>
         </div>
       </div>
@@ -467,7 +445,7 @@
           <div class="contact-one">
             <div class="sbs-vid"><div class="video-wrap" id="contact-sim"></div>
               <span class="speed" id="contact-speed">0.5&times;</span>
-              <span class="status">Faint blade: intended motion</span></div>
+              <span class="status">Faint blade: generated motion</span></div>
           </div>
           <div class="scrub contact-scrub">
             <button class="scrub-btn" type="button" id="contact-play" aria-label="Pause">&#10074;&#10074;</button>
@@ -476,11 +454,8 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            To learn to block, the robot must practice against swings that its blade can actually stop. ExoDyn
-            treats each generated motion as an intent, not a fixed path. In ExoDyn's simulator, soft replay moves
-            the lightsaber along the generated motion until it touches the robot. After contact, it keeps trying to
-            follow that motion, but physics constrains it, so a blocked swing stops at the robot's blade and slides
-            along it. The robot thus practices against swings learned from people, with contact that obeys physics.
+            The object follows the generated motion until contact. After that, physics constrains it, so a blocked
+            swing stops at the robot's blade.
           </p>
         </div>
       </div>
@@ -493,12 +468,9 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            The robot then practices against generated motion with reinforcement learning, thousands of simulated
-            robots at a time. The policy acts only on what the real robot also has: its joint state, its last
-            action, and a short history of object detections from its head camera. In simulation, these detections
-            get the noise, delay, and missed frames of the real detector. The detection history tells the policy
-            where the object is heading, so no separate trajectory predictor is needed. After about 4 hours of
-            training on one GPU, the policy is copied to the robot, frozen, and runs in the real world zero-shot.
+            Thousands of simulated robots practice in parallel. The policy sees only what the real robot has, its
+            joint state and recent object detections from its head camera, so it transfers to the real world
+            zero-shot.
           </p>
         </div>
       </div>
@@ -511,10 +483,8 @@
       <h2 class="title is-3">Real-World Results</h2>
       <div class="content has-text-justified">
         <p>
-          ExoDyn outperforms every baseline on all three tasks, and succeeds more often than the human expert
-          teleoperating the robot on Ball Catch and Lightsaber Defense. Pick a task and a baseline to watch its
-          rollouts next to ExoDyn's. The bars break each method's trials into outcomes;
-          <span class="on-hover">hover</span><span class="on-touch">tap</span> a segment for details.
+          Pick a task and a baseline to watch its rollouts next to ExoDyn's.
+          <span class="on-hover">Hover</span><span class="on-touch">Tap</span> a bar segment for details.
         </p>
       </div>
       <div class="picker">
@@ -560,18 +530,7 @@
           </tbody>
         </table>
         <p class="compare-caption">
-          Real-world success rate (%). On Ball Catch, a half success, where the ball hits the plate and bounces
-          off, counts as 0.5. The same person throws, attacks, or walks for every method.
-        </p>
-        <p class="compare-caption">
-          The imitation baselines fine-tune a vision-language-action model on the human expert's teleoperated
-          demonstrations. &pi;<sub>0.5</sub> predicts the next joint targets from the current camera images and
-          joint positions. &pi;<sub>0.5</sub> + object state also receives the object's recent positions. TEMPO
-          adds a summary of the motion in the last few camera frames and the robot's recent joint commands to
-          &pi;<sub>0.5</sub>. The sim-to-real baselines are trained with ExoDyn's reinforcement learning recipe,
-          rewards, and inputs, but with hand-designed object motion. Dynamics Randomization draws throws, swings,
-          and walks from hand-set ranges. Phys2Real adds one physical parameter of the object to that simulator
-          and estimates it at deployment.
+          Real-world success rate (%). A ball that hits the plate and bounces off counts as 0.5.
         </p>
       </div>
 
@@ -598,10 +557,8 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            Every recorded real-world throw, in evaluation order, with a map of where each catch and half catch
-            met the plate. ExoDyn catches throws across almost the whole area where balls arrive, and its misses
-            gather in one small region. The baselines mostly catch throws that arrive close to the plate's ready
-            position.
+            Every real-world throw, in evaluation order. ExoDyn catches across almost the whole arrival area, while
+            the baselines mostly catch throws close to the plate.
           </p>
         </div>
       </div>
@@ -620,11 +577,8 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            ExoDyn maintains a consistent success rate as balls arrive farther from the plate's ready position
-            (left). On throws that arrive more than 41&nbsp;cm away, no imitation or sim-to-real baseline makes a
-            single catch, and ExoDyn still does. On Lightsaber Defense, ExoDyn blocks about 80% of attacks at every tip
-            speed of the opponent's blade (right), while the baselines either do poorly at all speeds or decline as
-            the swings get faster.
+            ExoDyn's success holds as balls arrive farther from the plate (left) and as swings get faster (right).
+            Beyond 41&nbsp;cm, no learned baseline makes a single catch.
           </p>
         </div>
       </div>
@@ -633,8 +587,7 @@
         <h3 class="title is-4">Why the Baselines Fall Short</h3>
         <div class="content has-text-justified">
           <p>
-            Trained on 45 of ExoDyn's own successful catches instead of the human expert's demonstrations,
-            &pi;<sub>0.5</sub> still catches only 12.0% of throws (11.0% before).
+            Even trained on ExoDyn's own successful catches, &pi;<sub>0.5</sub> catches only 12.0% of throws.
           </p>
         </div>
         <table class="results-table" style="max-width: 720px; margin: 0 auto;">
@@ -648,8 +601,8 @@
           </tbody>
         </table>
         <p class="compare-caption">
-          Success rate (%) of each policy in its own simulator &rarr; in the real world. Trained on hand-designed
-          object motion, the sim-to-real baselines lose most of their simulated success.
+          Success rate (%) in simulation &rarr; real world. Trained on hand-designed motion, the sim-to-real
+          baselines lose most of their simulated success.
         </p>
       </div>
     </div>
