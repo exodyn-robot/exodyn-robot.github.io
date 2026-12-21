@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261221">
 
   <style>
     [hidden] { display: none !important; }
@@ -138,7 +138,6 @@
     .gen-how { max-width: 800px; margin: 18px auto 0; }
     .gen-scrub { max-width: 800px; }
     #gen-how-video { aspect-ratio: 16 / 9; }
-    .rl-video { max-width: 800px; margin: 0 auto; }
     .content.after-video { margin-top: 1rem; }
     .subsec { margin-top: 2rem; }
     .hero:first-of-type > .hero-body { padding-top: 2rem; padding-bottom: 1.5rem; }
@@ -205,7 +204,6 @@
           <li><a href="#recordings" data-target="recordings">Exogenous Motion</a></li>
           <li><a href="#generation" data-target="generation">Scene Dynamics</a></li>
           <li><a href="#contact" data-target="contact">Soft Replay</a></li>
-          <li><a href="#practice" data-target="practice">Actor Dynamics</a></li>
         </ul>
       </li>
       <li class="nav-group">
@@ -474,21 +472,6 @@
           </p>
         </div>
       </div>
-
-      <!-- ---------- Learning actor dynamics in simulation (teaser v7, frames 1790-2272) ---------- -->
-      <div class="subsec" id="practice">
-        <h3 class="title is-4">4. Learning Actor Dynamics in Simulation</h3>
-        <div class="rl-video">
-          <div class="video-wrap"><video src="static/videos/rl_zero_shot.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
-        </div>
-        <div class="content has-text-justified after-video">
-          <p>
-            4,096 simulated robots practice with reinforcement learning. The policy uses only what the real robot
-            also has, its joint state and recent detections from its head camera, so it transfers without further
-            training.
-          </p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -592,8 +575,8 @@
           <noscript><img src="static/images/speed_success.png" alt="Success rate against the ball's arrival distance and against the lightsaber's tip speed, for every method"></noscript>
         </div>
         <p class="compare-caption">
-          On far throws and fast attacks, ExoDyn keeps a consistent success rate, while the other methods decline
-          or stay low.
+          ExoDyn keeps a consistent success rate on far throws and fast attacks, where the other methods mostly
+          fail.
         </p>
       </div>
 
@@ -1126,10 +1109,10 @@
   });
   </script>
   <script src="./static/js/three.min.js"></script>
-  <script src="./static/js/catch_game_data.js"></script>
-  <script src="./static/js/catch_game.js"></script>
-  <script src="./static/js/method_anim.js"></script>
-  <script src="./static/js/speed_success.js"></script>
+  <script src="./static/js/catch_game_data.js?v=20261221"></script>
+  <script src="./static/js/catch_game.js?v=20261221"></script>
+  <script src="./static/js/method_anim.js?v=20261221"></script>
+  <script src="./static/js/speed_success.js?v=20261221"></script>
 
 </body>
 
