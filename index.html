@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <title>Hyper-Dynamic Robot Manipulation</title>
-  <meta name="description" content="ExoDyn learns how objects move by watching, with the robot powered off, and learns how the robot should move by practice in simulation. With no teleoperated demonstrations, it catches balls thrown from 6 m, blocks lightsaber swings, and takes a bottle from a walking person.">
+  <meta name="description" content="ExoDyn, a method for hyper-dynamic robot manipulation, learns scene dynamics by watching and actor dynamics by practice in simulation. Without demonstrations teleoperated by a human expert, it catches balls thrown from 6 meters away, blocks lightsaber swings, and completes handovers from a walking person.">
   <meta name="keywords" content="ExoDyn, Hyper-Dynamic Manipulation, Sim-to-Real, Reinforcement Learning, Motion Diffusion, Ball Catching, Robot Learning">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta property="og:title" content="Hyper-Dynamic Robot Manipulation">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ExoDyn">
   <meta property="og:image" content="static/images/og_image.jpg" />
-  <meta property="og:description" content="A robot learns to catch, block and take a handover with no teleoperated demonstrations: scene dynamics by watching, actor dynamics by practice in simulation." />
+  <meta property="og:description" content="Hyper-dynamic robot manipulation without demonstrations teleoperated by a human expert: scene dynamics by watching, actor dynamics by practice in simulation." />
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
@@ -336,23 +336,23 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3">Three Hyper-Dynamic Tasks</h2>
       <div class="content has-text-justified">
-        <p>Every clip is a real-world ExoDyn rollout.</p>
+        <p>In hyper-dynamic robot manipulation, the object is already moving at several meters per second, and the robot arm has only a fraction of a second to intercept it. Every clip is a real-world ExoDyn rollout.</p>
       </div>
       <div class="tasks3">
         <div>
           <div class="video-wrap"><video src="static/videos/ball_exodyn.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
           <div class="task-name">Ball Catch</div>
-          <div class="task-desc">A ball thrown from 6&nbsp;m away arrives in about 0.6&nbsp;s.</div>
+          <div class="task-desc">A person throws a ball from about 6&nbsp;m away, and it reaches the robot about 0.6&nbsp;s after release.</div>
         </div>
         <div>
           <div class="video-wrap"><video src="static/videos/saber_exodyn.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
           <div class="task-name">Saber Defense</div>
-          <div class="task-desc">A masked person swings and jabs a lightsaber at the robot.</div>
+          <div class="task-desc">A masked person who cannot see the robot swings or jabs a lightsaber at it.</div>
         </div>
         <div>
           <div class="video-wrap"><video src="static/videos/bottle_exodyn.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
           <div class="task-name">Bottle Handover</div>
-          <div class="task-desc">The robot takes a bottle from a person walking past.</div>
+          <div class="task-desc">A person walks past the robot carrying a bottle, and the robot takes it from their hand.</div>
         </div>
       </div>
     </div>
@@ -385,13 +385,13 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3">ExoDyn Methodology</h2>
       <div class="fig method-figure">
-        <div class="mfig" id="method-fig"><img src="static/images/method.png" alt="Overview of ExoDyn: scene dynamics learned in the real world from robot-free recordings with a motion diffusion model, actor dynamics learned with reinforcement learning in simulation, and the policy deployed frozen on the real robot."></div>
+        <div class="mfig" id="method-fig"><img src="static/images/method.png" alt="Overview of ExoDyn: scene dynamics learned in the real world from robot-free recordings with a motion diffusion model, actor dynamics learned with reinforcement learning in simulation, and the policy deployed in the real world without fine-tuning."></div>
       </div>
       <div class="content has-text-justified after-video">
         <p>
-          ExoDyn learns <span class="sig-scene">scene dynamics</span> from real recordings (top left) and
+          ExoDyn learns <span class="sig-scene">scene dynamics</span> from robot-free recordings (top left) and
           <span class="sig-actor">actor dynamics</span> with reinforcement learning in simulation (top right),
-          then runs the policy frozen on the real robot (bottom).
+          then deploys the policy in the real world without fine-tuning (bottom).
         </p>
       </div>
 
@@ -418,8 +418,8 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            Instead of setting the object's motion by hand, ExoDyn learns it from robot-free recordings, made while
-            the robot is powered off. Drag the divider to compare a recording with the same motion in simulation.
+            Until contact, the object's motion does not depend on the robot, so ExoDyn learns it from robot-free
+            recordings, made while the robot is powered off. Drag the divider to compare a recording with the same motion in simulation.
           </p>
         </div>
       </div>
@@ -446,8 +446,8 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            A motion diffusion model learns the <span class="sig-scene">scene dynamics</span> from these recordings and generates new motion for
-            training. The Saber Defense policy we deploy never trains on a recorded swing, yet blocks 80.1% of real
+            A motion diffusion model learns the <span class="sig-scene">scene dynamics</span> from these recordings and generates as many new
+            motions as reinforcement learning asks for. The Saber Defense policy we deploy never trains on a recorded swing, yet blocks 80.1% of real
             attacks.
           </p>
         </div>
@@ -468,11 +468,11 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            The robot then learns its <span class="sig-actor">actor dynamics</span> with reinforcement learning, practicing in simulation against the
-            generated motion. To faithfully simulate the interaction between <span class="sig-scene">scene</span> and <span class="sig-actor">actor</span> dynamics, soft replay
-            moves the object along the generated motion while it is free, and lets it respond physically on contact.
-            Simply replaying the motion would let a blocked swing pass through the robot's blade; with soft replay,
-            the swing stops there.
+            The robot then learns its <span class="sig-actor">actor dynamics</span> by practice, with reinforcement learning in simulation against
+            the generated motion. To faithfully simulate the interaction between <span class="sig-scene">scene</span> and <span class="sig-actor">actor</span> dynamics,
+            soft replay makes the object follow the generated motion while it is free and respond physically on contact.
+            Plain replay would let a blocked lightsaber pass through the robot's blade; with soft replay, the blade
+            stops the swing.
           </p>
         </div>
       </div>
@@ -523,7 +523,7 @@
             <tr><th>Method</th><th class="num">Ball Catch</th><th class="num">Saber Defense</th><th class="num">Bottle Handover</th></tr>
           </thead>
           <tbody>
-            <tr><td>Human Expert (teleoperation)</td><td class="num">37.5</td><td class="num">50.0</td><td class="num">100.0</td></tr>
+            <tr><td>Teleoperated by human expert</td><td class="num">37.5</td><td class="num">50.0</td><td class="num">100.0</td></tr>
             <tr class="sep"><td>&pi;<sub>0.5</sub></td><td class="num">11.0</td><td class="num">24.3</td><td class="num">26.0</td></tr>
             <tr><td>&pi;<sub>0.5</sub> + obj state</td><td class="num">15.0</td><td class="num">17.5</td><td class="num">52.0</td></tr>
             <tr><td>TEMPO</td><td class="num">16.0</td><td class="num">16.8</td><td class="num">74.0</td></tr>
@@ -716,15 +716,15 @@
             the other baselines. ---- */
     const TASKS = {
       ball:   { name: 'Ball Catch', modes: [
-                  ['Caught', '#6FB07F', 'The ball stays on the plate.'],
-                  ['Half success', '#C2E5C9', 'The plate meets the ball, but it bounces off.'],
-                  ['Missed', '#A50F15', 'The ball is not caught.']] },
+                  ['Full success', '#6FB07F', 'The ball sticks to the plate.'],
+                  ['Half success', '#C2E5C9', 'The ball hits the plate and bounces off.'],
+                  ['Failure', '#A50F15', 'The ball misses the plate.']] },
       saber:  { name: 'Saber Defense', modes: [
-                  ['Blocked', '#6FB07F', "The robot's blade stops the swing."],
-                  ['Hit', '#A50F15', 'The swing gets through.']] },
+                  ['Success', '#6FB07F', "The robot's blade blocks or deflects the attack."],
+                  ['Failure', '#A50F15', 'The attack is not blocked or deflected.']] },
       bottle: { name: 'Bottle Handover', modes: [
-                  ['Success', '#6FB07F', 'The robot takes the bottle.'],
-                  ['Failed', '#A50F15', 'The robot does not take the bottle.']] },
+                  ['Success', '#6FB07F', "The robot takes the bottle from the walking person's hand."],
+                  ['Failure', '#A50F15', 'The robot does not take the bottle.']] },
     };
     // cite: [short, full reference]
     const PI05 = ['Black et al., 2025', 'π0.5: a Vision-Language-Action Model with Open-World Generalization. Black et al., CoRL 2025'];
