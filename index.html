@@ -184,8 +184,6 @@
     .results-table .sep td { border-top: 2px solid #999; }
     .results-table td.num, .results-table th.num { font-variant-numeric: tabular-nums; }
     .results-table .ours-row td { font-weight: 700; }
-    .sig-scene { color: #6b8e23; font-weight: 700; }
-    .sig-actor { color: #5b3fb3; font-weight: 700; }
   </style>
 </head>
 
@@ -232,10 +230,10 @@
           <div class="column has-text-centered">
             <h1 class="title is-1 publication-title">Hyper-Dynamic Robot Manipulation</h1>
             <div class="is-size-5 publication-authors">
-              <span class="author-block">Zhenyang Feng,</span>
-              <span class="author-block">Jimin Heo,</span>
-              <span class="author-block">Erik Sudderth,</span>
-              <span class="author-block">Unnat Jain</span>
+              <span class="author-block"><a href="https://defisch.github.io/" target="_blank" rel="noopener">Zhenyang Feng</a>,</span>
+              <span class="author-block"><a href="https://jimin-heo.github.io/" target="_blank" rel="noopener">Jimin Heo</a>,</span>
+              <span class="author-block"><a href="https://ics.uci.edu/~sudderth/" target="_blank" rel="noopener">Erik Sudderth</a>,</span>
+              <span class="author-block"><a href="https://unnat.github.io/" target="_blank" rel="noopener">Unnat Jain</a></span>
             </div>
             <div class="is-size-6 publication-authors">
               <span class="author-block">University of California, Irvine</span>
@@ -250,11 +248,10 @@
                     <span>Paper</span>
                   </a>
                 </span>
-                <!-- TODO: code link -->
                 <span class="link-block">
-                  <a class="external-link button is-normal is-rounded is-dark" disabled title="Coming soon">
+                  <a href="https://github.com/exodyn-robot/exodyn" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code (coming soon)</span>
+                    <span>Code</span>
                   </a>
                 </span>
               </div>
@@ -315,8 +312,8 @@
             </p>
             <p>
               We instead decouple visuo-motor learning, as people do. Until contact, the object's motion does not
-              depend on the robot, so the robot learns these <span class="sig-scene">scene dynamics</span> by
-              watching. The robot then learns its <span class="sig-actor">actor dynamics</span> by practice, with
+              depend on the robot, so the robot learns these scene dynamics by
+              watching. The robot then learns its actor dynamics by practice, with
               reinforcement learning in a physics simulator. Without demonstrations teleoperated by a human expert,
               our <b>ExoDyn</b> policy catches 65% of balls thrown from 6 meters away, blocks 80% of lightsaber
               swings, and completes 94% of handovers from a walking person, achieving better-than-teleoperation
@@ -344,7 +341,7 @@
           <div class="task-desc">A person throws a ball from about 6&nbsp;m away, and it reaches the robot about 0.6&nbsp;s after release.</div>
         </div>
         <div>
-          <div class="video-wrap"><video src="static/videos/saber_exodyn.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+          <div class="video-wrap"><video src="static/videos/task_saber.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
           <div class="task-name">Saber Defense</div>
           <div class="task-desc">A masked person who cannot see the robot swings or jabs a lightsaber at it.</div>
         </div>
@@ -366,8 +363,8 @@
       </div>
       <div class="content has-text-justified after-video">
         <p>
-          ExoDyn learns <span class="sig-scene">scene dynamics</span> from robot-free recordings (top left) and
-          <span class="sig-actor">actor dynamics</span> with reinforcement learning in simulation (top right),
+          ExoDyn learns scene dynamics from robot-free recordings (top left) and
+          actor dynamics with reinforcement learning in simulation (top right),
           then deploys the policy in the real world without fine-tuning (bottom).
         </p>
       </div>
@@ -403,7 +400,7 @@
 
       <!-- ---------- Generating scene dynamics ---------- -->
       <div class="subsec" id="generation">
-        <h3 class="title is-4">2. Generating <span class="sig-scene">Scene Dynamics</span></h3>
+        <h3 class="title is-4">2. Generating Scene Dynamics</h3>
         <div class="rg-wrap">
           <div class="picker">
             <span class="picker-label">Tasks:</span>
@@ -423,7 +420,7 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            A motion diffusion model learns the <span class="sig-scene">scene dynamics</span> from these recordings and generates as many new
+            A motion diffusion model learns the scene dynamics from these recordings and generates as many new
             motions as reinforcement learning asks for.
           </p>
         </div>
