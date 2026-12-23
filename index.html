@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261221">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261223">
 
   <style>
     [hidden] { display: none !important; }
@@ -197,7 +197,6 @@
     <ul>
       <li><a href="#abstract" data-target="abstract">Abstract</a></li>
       <li><a href="#tasks" data-target="tasks">Tasks</a></li>
-      <li><a href="#teleop" data-target="teleop">Try It Yourself</a></li>
       <li class="nav-group">
         <a href="#method" data-target="method">Method</a>
         <ul class="nav-sub">
@@ -220,6 +219,7 @@
           <li><a href="#sim2real" data-target="sim2real">Sim-to-Real Transfer</a></li>
         </ul>
       </li>
+      <li><a href="#teleop" data-target="teleop">Try It Yourself</a></li>
       <li><a href="#BibTeX" data-target="BibTeX">BibTeX</a></li>
     </ul>
   </nav>
@@ -357,28 +357,6 @@
     </div>
   </section>
 
-  <!-- ==================== TOO FAST TO DEMONSTRATE (mock teleoperation) ==================== -->
-  <!-- figures/supp_videos/catch_game/README.md: real recorded throws (head camera, arm and ball painted out), the arm,
-       plate and ball drawn over them with three.js through the calibrated camera -->
-  <section class="section" id="teleop">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3">Too Fast to Demonstrate: Try It Yourself</h2>
-      <div class="content has-text-justified">
-        <p>Drag the plate to catch real throws, recorded from the robot's head camera.</p>
-      </div>
-      <div class="cg" id="catch-game">
-        <div class="cg-stage"><video muted playsinline preload="auto"></video><canvas></canvas><div class="cg-msg"></div></div>
-        <div class="cg-score"></div>
-      </div>
-      <div class="content has-text-justified after-video">
-        <p>
-          In the real world, our human expert catches 37.5% of throws, and vision-language-action models trained on
-          their demonstrations catch at most 16%.
-        </p>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== METHOD ==================== -->
   <section class="section" id="method">
     <div class="container is-max-desktop">
@@ -446,15 +424,14 @@
         <div class="content has-text-justified after-video">
           <p>
             A motion diffusion model learns the <span class="sig-scene">scene dynamics</span> from these recordings and generates as many new
-            motions as reinforcement learning asks for. The Saber Defense policy we deploy never trains on a recorded swing, yet blocks 80.1% of real
-            attacks.
+            motions as reinforcement learning asks for.
           </p>
         </div>
       </div>
 
       <!-- ---------- Soft replay (one training-sim episode, several swings) ---------- -->
       <div class="subsec" id="contact">
-        <h3 class="title is-4">3. Coupling <span class="sig-scene">Scene</span> and <span class="sig-actor">Actor</span> Dynamics with Soft Replay</h3>
+        <h3 class="title is-4">3. Coupling Scene and Actor Dynamics with Soft Replay</h3>
         <div class="rg-wrap">
           <div class="contact-one">
             <div class="sbs-vid"><div class="video-wrap" id="contact-sim"></div>
@@ -467,11 +444,11 @@
         </div>
         <div class="content has-text-justified after-video">
           <p>
-            The robot then learns its <span class="sig-actor">actor dynamics</span> by practice, with reinforcement learning in simulation against
-            the generated motion. To faithfully simulate the interaction between <span class="sig-scene">scene</span> and <span class="sig-actor">actor</span> dynamics,
-            soft replay makes the object follow the generated motion while it is free and respond physically on contact.
-            Plain replay would let a blocked lightsaber pass through the robot's blade; with soft replay, the blade
-            stops the swing.
+            The robot then learns its actor dynamics by practice, with reinforcement learning in simulation against
+            the generated motion. To couple scene and actor dynamics, soft replay guides the object, here the
+            opponent's lightsaber, along the generated motion until it touches the robot. At contact, the physics
+            engine takes over the object's motion, so a blocked swing stops at the robot's blade instead of passing
+            through it.
           </p>
         </div>
       </div>
@@ -605,6 +582,28 @@
     </div>
   </section>
 
+  <!-- ==================== TOO FAST TO DEMONSTRATE (mock teleoperation) ==================== -->
+  <!-- figures/supp_videos/catch_game/README.md: real recorded throws (head camera, arm and ball painted out), the arm,
+       plate and ball drawn over them with three.js through the calibrated camera -->
+  <section class="section" id="teleop">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Too Fast to Demonstrate: Try It Yourself</h2>
+      <div class="content has-text-justified">
+        <p>Drag the plate to catch real throws, recorded from the robot's head camera.</p>
+      </div>
+      <div class="cg" id="catch-game">
+        <div class="cg-stage"><video muted playsinline preload="auto"></video><canvas></canvas><div class="cg-msg"></div></div>
+        <div class="cg-score"></div>
+      </div>
+      <div class="content has-text-justified after-video">
+        <p>
+          Teleoperated by our human expert, the robot catches 37.5% of real-world throws, and vision-language-action
+          models trained on these demonstrations catch at most 16%.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== BIBTEX ==================== -->
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
@@ -711,7 +710,7 @@
     }));
 
     /* ---- Results, from the paper's Table 1, in its row order and names. Each entry: % of trials per outcome (order
-            of the task's modes). Ball: half / full counts are of 100 throws for Human Expert and ExoDyn and of 50 for
+            of the task's modes). Ball: half / full counts are of 100 throws for the human expert and ExoDyn and of 50 for
             the other baselines. ---- */
     const TASKS = {
       ball:   { name: 'Ball Catch', modes: [
@@ -726,21 +725,21 @@
                   ['Failure', '#A50F15', 'The robot does not take the bottle.']] },
     };
     // cite: [short, full reference]
-    const PI05 = ['Black et al., 2025', 'π0.5: a Vision-Language-Action Model with Open-World Generalization. Black et al., CoRL 2025'];
+    const PI05 = ['Black et al., CoRL 2025', 'π0.5: a Vision-Language-Action Model with Open-World Generalization. Black et al., CoRL 2025'];
     const METHODS = [
-      { key: 'teleop',  name: 'Human Expert', short: 'Human',
+      { key: 'teleop',  name: 'Teleoperated by human expert', short: 'Teleop.',
         ball: [24, 27, 49], saber: [50, 50],     bottle: [100, 0] },
       { key: 'pi05',    name: 'π0.5', cite: PI05,
         ball: [4, 14, 82],  saber: [24.3, 75.7], bottle: [26, 74] },
       { key: 'objhist', name: 'π0.5 + obj state', short: 'π0.5+obj', cite: PI05,
         ball: [10, 10, 80], saber: [17.5, 82.5], bottle: [52, 48] },
-      { key: 'tempo',   name: 'TEMPO', cite: ['Feng et al., 2026', 'TEMPO: Learning Temporal Context for Dynamic Robot Manipulation. Feng et al., CoRL 2026'],
+      { key: 'tempo',   name: 'TEMPO', cite: ['Feng et al., CoRL 2026', 'TEMPO: Learning Temporal Context for Dynamic Robot Manipulation. Feng et al., CoRL 2026'],
         ball: [12, 8, 80],  saber: [16.8, 83.2], bottle: [74, 26] },
       { key: 'naive',   name: 'Dynamics Randomization', short: 'Dyn. Rand.',
-        cite: ['Peng et al., 2018', 'Sim-to-Real Transfer of Robotic Control with Dynamics Randomization. Peng et al., ICRA 2018'],
+        cite: ['Peng et al., ICRA 2018', 'Sim-to-Real Transfer of Robotic Control with Dynamics Randomization. Peng et al., ICRA 2018'],
         ball: [18, 22, 60], saber: [1.9, 98.1],  bottle: [4, 96] },
       { key: 'p2r',     name: 'Phys2Real',
-        cite: ['Wang et al., 2026', 'Phys2Real: Fusing VLM Priors with Interactive Online Adaptation for Uncertainty-Aware Sim-to-Real Manipulation. Wang et al., ICRA 2026'],
+        cite: ['Wang et al., ICRA 2026', 'Phys2Real: Fusing VLM Priors with Interactive Online Adaptation for Uncertainty-Aware Sim-to-Real Manipulation. Wang et al., ICRA 2026'],
         ball: [18, 18, 64], saber: [7.6, 92.4],  bottle: [0, 100] },
     ];
     const OURS = { ball: [46, 37, 17], saber: [80.1, 19.9], bottle: [94, 6] };
@@ -990,7 +989,7 @@
         if (b.readyState >= 1) b.currentTime = 0;
         mp.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.key === m.key));
       }
-      const PICK = METHODS.filter(m => m.key !== 'teleop');   // no restyled Human Expert clip
+      const PICK = METHODS.filter(m => m.key !== 'teleop');   // no restyled clip of the human expert
       PICK.forEach(m => mp.insertAdjacentHTML('beforeend', `<button class="pill" type="button" data-key="${m.key}">${m.name}</button>`));
       mp.addEventListener('click', e => {
         const p = e.target.closest('.pill'); if (p) show(PICK.find(m => m.key === p.dataset.key));
@@ -1103,10 +1102,10 @@
   });
   </script>
   <script src="./static/js/three.min.js"></script>
-  <script src="./static/js/catch_game_data.js?v=20261221"></script>
-  <script src="./static/js/catch_game.js?v=20261221"></script>
-  <script src="./static/js/method_anim.js?v=20261221"></script>
-  <script src="./static/js/speed_success.js?v=20261221"></script>
+  <script src="./static/js/catch_game_data.js?v=20261223"></script>
+  <script src="./static/js/catch_game.js?v=20261223"></script>
+  <script src="./static/js/method_anim.js?v=20261223"></script>
+  <script src="./static/js/speed_success.js?v=20261223"></script>
 
 </body>
 

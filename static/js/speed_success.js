@@ -8,7 +8,7 @@
   if (!root) return;
 
   const METHODS = {
-    teleop:  { name: 'Human Expert', color: '#7a7873', dash: '5 4' },
+    teleop:  { name: 'Teleoperated by human expert', color: '#7a7873', dash: '5 4' },
     pi05:    { name: '&pi;<sub>0.5</sub>', color: '#1baf7a' },
     objhist: { name: '&pi;<sub>0.5</sub> + obj state', color: '#eda100' },
     tempo:   { name: 'TEMPO', color: '#e87ba4' },
